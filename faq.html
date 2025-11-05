@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive FAQ Section</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #e3f2fd, #ffffff);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    nav {
+      background: linear-gradient(90deg, #1565c0, #1e88e5);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 50px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffeb3b;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-actions button {
+      background: #ffeb3b;
+      color: #333;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-actions button:hover {
+      background: #fff176;
+    }
+
+    .search-container {
+      text-align: center;
+      margin: 40px 0 10px;
+    }
+
+    .search-container input {
+      width: 60%;
+      max-width: 500px;
+      padding: 12px 20px;
+      border: 2px solid #2196f3;
+      border-radius: 30px;
+      outline: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .search-container input:focus {
+      box-shadow: 0 0 8px rgba(33,150,243,0.5);
+    }
+
+    .faq-section {
+      width: 75%;
+      max-width: 900px;
+      margin: 20px auto 60px;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .faq-section h2 {
+      text-align: center;
+      color: #1565c0;
+      margin-bottom: 25px;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .faq {
+      border-bottom: 1px solid #eee;
+      padding: 15px 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .faq h3 {
+      font-size: 18px;
+      color: #333;
+      margin-right: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .faq .icon {
+      font-size: 20px;
+      color: #1565c0;
+      transition: transform 0.3s ease;
+    }
+
+    .faq.active .icon {
+      transform: rotate(45deg);
+    }
+
+    .faq p {
+      font-size: 15px;
+      color: #555;
+      margin-top: 10px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .faq.active p {
+      display: block;
+    }
+
+    .load-more {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .load-more button {
+      background: #1565c0;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .load-more button:hover {
+      background: #0d47a1;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        padding: 15px;
+        text-align: center;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .search-container input {
+        width: 85%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">MyStartup</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Pricing</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button>Login</button>
+      <button>Sign Up</button>
+    </div>
+  </nav>
+
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Search your question here...">
+  </div>
+
+  <div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div id="faq-list"></div>
+
+    <div class="load-more">
+      <button id="loadMoreBtn">Load More</button>
+      <button id="showLessBtn" style="display:none;">Show Less</button>
+    </div>
+  </div>
+
+  <script>
+    const faqs = [
+      { q: "What is this website about?", a: "Our platform offers curated tools, guides, and resources to make your digital experience simpler and smarter." },
+      { q: "Do I need an account to use the website?", a: "Most features are free to use without an account, though some advanced tools may require registration." },
+      { q: "How can I reset my password?", a: "Go to the login page, click on 'Forgot Password', and follow the steps to reset via your registered email." },
+      { q: "Is my personal data secure here?", a: "Yes. We follow industry-standard encryption and data privacy measures to ensure your information stays safe." },
+      { q: "Can I contribute articles or tutorials?", a: "Absolutely! We encourage community contributions. Reach out to us through our contact page to collaborate." },
+      { q: "How can I contact support?", a: "You can email us at support@mycompany.com or fill out the contact form available on our website." },
+      { q: "Are there any subscription plans?", a: "Yes, we offer both free and premium plans with additional features for professional users." },
+      { q: "How often is the site updated?", a: "We continuously update our platform with fresh content and improved functionality every week." },
+      { q: "Can I share your content on social media?", a: "Yes, feel free to share our content with proper credit to the original source." },
+      { q: "Do you offer a mobile app?", a: "We’re currently developing our mobile app, expected to launch later this year." }
+    ];
+
+    const faqList = document.getElementById('faq-list');
+    const searchInput = document.getElementById('search');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const showLessBtn = document.getElementById('showLessBtn');
+
+    let visibleCount = 3;
+
+    function renderFAQs(filter = "") {
+      faqList.innerHTML = "";
+      const filteredFaqs = faqs.filter(f => f.q.toLowerCase().includes(filter.toLowerCase()));
+      const toDisplay = filteredFaqs.slice(0, visibleCount);
+
+      toDisplay.forEach(item => {
+        const div = document.createElement('div');
+        div.classList.add('faq');
+        div.innerHTML = `
+          <h3>${item.q} <span class="icon">+</span></h3>
+          <p>${item.a}</p>
+        `;
+        faqList.appendChild(div);
+      });
+
+      attachFaqToggle();
+
+      if (visibleCount < filteredFaqs.length) {
+        loadMoreBtn.style.display = "inline-block";
+      } else {
+        loadMoreBtn.style.display = "none";
+      }
+
+      if (visibleCount > 3) {
+        showLessBtn.style.display = "inline-block";
+      } else {
+        showLessBtn.style.display = "none";
+      }
+    }
+
+    function attachFaqToggle() {
+      document.querySelectorAll('.faq').forEach(faq => {
+        faq.addEventListener('click', () => {
+          faq.classList.toggle('active');
+        });
+      });
+    }
+
+    loadMoreBtn.addEventListener('click', () => {
+      visibleCount += 3;
+      renderFAQs(searchInput.value);
+    });
+
+    showLessBtn.addEventListener('click', () => {
+      visibleCount = 3;
+      renderFAQs(searchInput.value);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      visibleCount = 3;
+      renderFAQs(e.target.value);
+    });
+
+    renderFAQs();
+  </script>
+</body>
+</html>
